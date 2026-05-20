@@ -1,8 +1,7 @@
 import cv2
 import torch
-from torchvision import transforms
 from PIL import Image
-from model.utils.image_utils.preprocess_images import IMAGE_TRANSFORM_VAL
+from model.training.image.preprocess_images import IMAGE_TRANSFORM_VAL
 from torch.utils.data import Dataset
 
 

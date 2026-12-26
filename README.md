@@ -1,6 +1,6 @@
 # Cogniflex models
 
-Research workspace where the Cogniflex detection models are explored, trained and evaluated. Nothing here runs in production: finished models are published on Hugging Face and served by the [inference service](../inference/README.md).
+Research workspace where the Cogniflex detection models are explored, trained and evaluated. Nothing here runs in production: finished models are published on Hugging Face and served by the [inference service](https://github.com/cogniflex-ai/service/tree/master/inference).
 
 ## Models
 
@@ -42,7 +42,7 @@ Built and evaluated with the scripts in `text_v2/`. Heavy steps run as private K
 6. `evaluate.py` reports the metrics; `static_scores/` scores the benchmark with the real backend rules, and `fusion.py` fits the backend score fusion from both
 7. `cpu_latency.py` measures CPU latency through the production `TextDetector`
 
-The full training report, results, lessons and next steps are in [docs/litmus-text-training.md](../docs/litmus-text-training.md).
+The full training report, results, lessons and next steps are in [docs/litmus-text-training.md](docs/litmus-text-training.md).
 
 Text is whitespace-flattened before tokenization, in training and in the inference service: the human corpora lost their paragraph breaks, so layout would otherwise be a strong false AI cue.
 
@@ -60,7 +60,7 @@ Text is whitespace-flattened before tokenization, in training and in the inferen
 
 ## Image detector v2
 
-Built and evaluated with the scripts in `image_v2/`. Heavy steps run as private Kaggle kernels, pushed with `image_v2/kaggle/push.py`; local work files live outside the repo. Steps, results and lessons are in [docs/sepia-image-training.md](../docs/sepia-image-training.md).
+Built and evaluated with the scripts in `image_v2/`. Heavy steps run as private Kaggle kernels, pushed with `image_v2/kaggle/push.py`; local work files live outside the repo. Steps, results and lessons are in [docs/sepia-image-training.md](docs/sepia-image-training.md).
 
 | Dataset | Use | License |
 |---|---|---|
@@ -74,7 +74,6 @@ Built and evaluated with the scripts in `image_v2/`. Heavy steps run as private 
 You need [uv](https://docs.astral.sh/uv/).
 
 ```bash
-cd model
 uv venv --python 3.12
 uv pip install -r requirements.txt
 ```
@@ -87,4 +86,4 @@ Open a notebook in your editor and select `.venv` as its kernel. Download the da
 2. Upload them to the model's repository on [Hugging Face](https://huggingface.co/cogniflex)
 3. Add the code that runs the model to `inference/` and point it to the new revision
 
-See [Updating a model](../inference/README.md#updating-a-model) for the last step.
+See [Updating a model](https://github.com/cogniflex-ai/service/blob/master/inference/README.md#updating-a-model) in the service repository for the last step.
